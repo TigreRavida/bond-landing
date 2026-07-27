@@ -166,7 +166,7 @@ async function loginEmail() {
   errorEl.style.display = 'none'
   const { error } = await db.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: window.location.href }
+    options: { emailRedirectTo: `https://app.joinbondapp.com?join=${codigo}` }
   })
   if (error) {
     errorEl.textContent = 'No se pudo enviar el email. Intenta de nuevo.'
