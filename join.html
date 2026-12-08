@@ -4,259 +4,239 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bond — Invitación</title>
-  <meta name="description" content="Te invitaron a seguir un embarazo en Bond">
+  <meta name="description" content="Te invitaron a acompañar un embarazo en Bond">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/icons/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --sage-dark: #1A2E1A; --sage: #4A7A4A; --sage-light: #E8F0E8;
       --sage-border: rgba(74,122,74,0.15); --text: #1A2E1A; --text-soft: #3A5A3A;
-      --text-hint: #708070; --white: #FAFCFA; --blush: #E8F0E8;
+      --text-hint: #5C6B5C; --white: #FAFCFA; --blush: #E8F0E8;
     }
     html, body { height: 100%; }
     body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
     .container { width: 100%; max-width: 420px; }
     .logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 400; color: var(--sage); letter-spacing: -0.02em; text-align: center; margin-bottom: 32px; }
-    .card { background: white; border-radius: 24px; padding: 32px 28px; border: 1px solid var(--sage-border); box-shadow: 0 4px 32px rgba(26,46,26,0.08); }
+    .card { background: white; border-radius: 24px; padding: 32px 28px; border: 1px solid var(--sage-border); box-shadow: 0 4px 32px rgba(26,46,26,0.08); min-height: 440px; display: flex; flex-direction: column; justify-content: center; }
     .avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--sage); color: white; font-size: 26px; font-weight: 600; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-family: 'Cormorant Garamond', serif; }
     .invite-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; text-align: center; line-height: 1.3; color: var(--text); margin-bottom: 8px; }
     .invite-title em { font-style: italic; color: var(--sage); }
     .invite-sub { font-size: 14px; color: var(--text-hint); text-align: center; line-height: 1.6; margin-bottom: 24px; }
-    .nivel-badge { display: flex; align-items: center; gap: 6px; background: var(--blush); border: 1px solid var(--sage-border); border-radius: 100px; padding: 6px 14px; font-size: 12px; font-weight: 500; color: var(--sage); width: fit-content; margin: 0 auto 28px; }
+    .nivel-badge { display: flex; align-items: center; gap: 6px; background: var(--blush); border: 1px solid var(--sage-border); border-radius: 100px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: var(--sage-dark); width: fit-content; max-width: 100%; margin: 0 auto 28px; text-align: center; }
     .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
     .divider-line { flex: 1; height: 1px; background: var(--sage-border); }
     .divider-text { font-size: 12px; color: var(--text-hint); }
-    .btn-google { width: 100%; padding: 14px 20px; border: 1.5px solid var(--sage-border); border-radius: 100px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; background: white; color: var(--text); display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.2s; margin-bottom: 12px; }
+    .btn-google { width: 100%; padding: 14px 20px; border: 1.5px solid var(--sage-border); border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; background: white; color: var(--text); display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.2s; }
     .btn-google:hover { background: var(--blush); }
-    .btn-primary { width: 100%; padding: 14px 20px; border: none; border-radius: 100px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; background: var(--sage-dark); color: white; transition: all 0.2s; }
+    .btn-primary { width: 100%; padding: 14px 20px; border: none; border-radius: 100px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; background: var(--sage-dark); color: white; transition: background 0.2s; }
     .btn-primary:hover { background: var(--sage); }
-    .input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--sage-border); border-radius: 12px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); margin-bottom: 12px; outline: none; }
+    .btn-primary:disabled, .btn-google:disabled { opacity: .6; cursor: default; }
+    .input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--sage-border); border-radius: 12px; font-size: 16px; font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); margin-bottom: 12px; outline: none; }
     .input:focus { border-color: var(--sage); }
     .estado { text-align: center; padding: 20px 0; }
     .estado-icon { font-size: 48px; margin-bottom: 16px; }
-    .estado-titulo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--text); margin-bottom: 8px; }
-    .estado-sub { font-size: 13px; color: var(--text-hint); line-height: 1.6; margin-bottom: 20px; }
-    .error-msg { background: #FEF0EF; border: 1px solid rgba(220,38,38,0.2); border-radius: 10px; padding: 10px 14px; font-size: 13px; color: #DC2626; margin-bottom: 12px; text-align: center; }
+    .estado-titulo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: var(--text); margin-bottom: 8px; }
+    .estado-sub { font-size: 14px; color: var(--text-hint); line-height: 1.6; margin-bottom: 20px; }
+    .error-msg { background: #FEF0EF; border: 1px solid rgba(220,38,38,0.2); border-radius: 10px; padding: 10px 14px; font-size: 13px; color: #B42318; margin-bottom: 12px; text-align: center; }
     .loading { text-align: center; padding: 40px 0; }
     .loading-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); margin: 0 2px; animation: bounce 1.2s infinite; }
     .loading-dot:nth-child(2) { animation-delay: 0.2s; }
     .loading-dot:nth-child(3) { animation-delay: 0.4s; }
     @keyframes bounce { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
-    .nota { font-size: 11px; color: var(--text-hint); text-align: center; margin-top: 16px; line-height: 1.5; }
+    .nota { font-size: 12px; color: var(--text-hint); text-align: center; margin-top: 16px; line-height: 1.5; }
+    .nota a { color: var(--sage); }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
 <div class="container">
   <div class="logo">Bond</div>
-  <div class="card" id="card">
-    <div class="loading">
-      <span class="loading-dot"></span>
-      <span class="loading-dot"></span>
-      <span class="loading-dot"></span>
+  <div class="card" id="card" aria-live="polite">
+
+    <div id="v-cargando" class="loading">
+      <span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>
     </div>
+
+    <div id="v-invitacion" hidden>
+      <div class="avatar" id="inicial">B</div>
+      <h1 class="invite-title"><em id="nombre-mama"></em><br><span id="t-titulo"></span></h1>
+      <p class="invite-sub" id="t-sub"></p>
+      <div class="nivel-badge" id="nivel"></div>
+
+      <button class="btn-google" id="btn-google" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <span id="t-google"></span>
+      </button>
+
+      <div class="divider"><div class="divider-line"></div><span class="divider-text">o</span><div class="divider-line"></div></div>
+
+      <form id="email-form" novalidate>
+        <label for="email-input" class="nota" style="display:block; text-align:left; margin:0 0 6px;" id="t-label"></label>
+        <input class="input" type="email" id="email-input" placeholder="tu@email.com" autocomplete="email" inputmode="email" required>
+        <div id="email-error" class="error-msg" hidden></div>
+        <button class="btn-primary" id="btn-email" type="submit"></button>
+      </form>
+
+      <div id="email-enviado" class="estado" hidden>
+        <div class="estado-icon">📬</div>
+        <h2 class="estado-titulo" id="t-enviado-titulo"></h2>
+        <p class="estado-sub"><span id="t-enviado-1"></span> <strong id="email-mostrado"></strong>. <span id="t-enviado-2"></span></p>
+        <p class="nota" id="t-spam"></p>
+      </div>
+
+      <p class="nota"><span id="t-legal"></span> <a href="https://www.joinbondapp.com/terminos.html" target="_blank" rel="noopener" id="t-terminos"></a> <span id="t-y"></span> <a href="https://www.joinbondapp.com/privacidad.html" target="_blank" rel="noopener" id="t-privacidad"></a>.</p>
+    </div>
+
+    <div id="v-error" class="estado" hidden>
+      <div class="estado-icon">🍂</div>
+      <h2 class="estado-titulo" id="error-titulo"></h2>
+      <p class="estado-sub" id="error-msg"></p>
+      <a href="https://www.joinbondapp.com" style="color:var(--sage); font-size:14px;">joinbondapp.com</a>
+    </div>
+
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.104.0/dist/umd/supabase.js"></script>
 <script>
 const SUPABASE_URL = 'https://hlthxgoogcizovnauclr.supabase.co'
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhsdGh4Z29vZ2Npem92bmF1Y2xyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1NTExNDAsImV4cCI6MjA5MjEyNzE0MH0.KHEcDKcMuiVC3Kc4pjzjcwx_a0A13Qo0a1CuDaN-WoQ'
+const APP_URL = 'https://app.joinbondapp.com/'
 
-async function fetchSupabase(table, params) {
-  const url = new URL(`${SUPABASE_URL}/rest/v1/${table}`)
-  Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v))
-  const r = await fetch(url.toString(), {
-    headers: {
-      'apikey': SUPABASE_ANON_KEY,
-      'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-      'Content-Type': 'application/json'
-    }
-  })
-  if (!r.ok) throw new Error(`HTTP ${r.status}`)
-  return r.json()
+// Textos: rioplatense por defecto, España si el navegador está en es-ES
+const ES = (navigator.language || '').toLowerCase() === 'es-es'
+const T = ES ? {
+  titulo: 'te invita a su diario',
+  sub: 'Durante su embarazo vas a poder acompañarla y ver sus momentos especiales en Bond.',
+  niveles: {
+    seguidor: { icon: '🌿', label: 'Seguidor', desc: 'Podrás ver sus textos' },
+    cercano:  { icon: '📷', label: 'Cercano',  desc: 'Podrás ver sus textos y fotos' },
+    intimo:   { icon: '💬', label: 'Íntimo',   desc: 'Podrás ver todo y escribirle' },
+  },
+  google: 'Continuar con Google', label: 'O entra con tu email', email: 'Entrar con email', enviando: 'Enviando…',
+  enviadoTitulo: 'Revisa tu email', enviado1: 'Te enviamos un link a', enviado2: 'Ábrelo para aceptar la invitación.',
+  spam: '¿No te llegó? Mira en la carpeta de spam.',
+  legal: 'Al entrar aceptas los', terminos: 'términos de uso', y: 'y la', privacidad: 'política de privacidad',
+  errTitulo: 'Link no válido', errCodigo: 'Este link de invitación no es válido o ya no está activo.',
+  errCarga: 'No pudimos cargar la invitación. Inténtalo de nuevo en un rato.',
+  errEmail: 'Escribe un email válido.', errEnvio: 'No pudimos enviar el email. Inténtalo de nuevo.',
+  errEspera: 'Pediste muchos links seguidos. Espera un minuto y vuelve a intentarlo.',
+  alguien: 'Alguien especial',
+} : {
+  titulo: 'te invita a su diario',
+  sub: 'Durante su embarazo vas a poder acompañarla y ver sus momentos especiales en Bond.',
+  niveles: {
+    seguidor: { icon: '🌿', label: 'Seguidor', desc: 'Vas a poder ver sus textos' },
+    cercano:  { icon: '📷', label: 'Cercano',  desc: 'Vas a poder ver sus textos y fotos' },
+    intimo:   { icon: '💬', label: 'Íntimo',   desc: 'Vas a poder ver todo y escribirle' },
+  },
+  google: 'Continuar con Google', label: 'O entrá con tu email', email: 'Entrar con email', enviando: 'Enviando…',
+  enviadoTitulo: 'Revisá tu email', enviado1: 'Te mandamos un link a', enviado2: 'Abrilo para aceptar la invitación.',
+  spam: '¿No te llegó? Mirá en la carpeta de spam.',
+  legal: 'Al entrar aceptás los', terminos: 'términos de uso', y: 'y la', privacidad: 'política de privacidad',
+  errTitulo: 'Link no válido', errCodigo: 'Este link de invitación no es válido o ya no está activo.',
+  errCarga: 'No pudimos cargar la invitación. Probá de nuevo en un rato.',
+  errEmail: 'Escribí un email válido.', errEnvio: 'No pudimos enviar el email. Probá de nuevo.',
+  errEspera: 'Pediste muchos links seguidos. Esperá un minuto y volvé a probar.',
+  alguien: 'Alguien especial',
 }
 
-async function rpcSupabase(fn, params, token) {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
-    method: 'POST',
-    headers: {
-      'apikey': SUPABASE_ANON_KEY,
-      'Authorization': `Bearer ${token || SUPABASE_ANON_KEY}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(params)
-  })
-  if (!r.ok) throw new Error(`HTTP ${r.status}`)
-  return r.json()
-}
+const $ = id => document.getElementById(id)
+const set = (id, txt) => { $(id).textContent = txt }   // siempre textContent: nada de HTML desde datos
 
-const nivelInfo = {
-  seguidor: { label: 'Seguidor', desc: 'Podras ver las respuestas escritas', icon: '🌿' },
-  cercano:  { label: 'Cercano',  desc: 'Podras ver respuestas y fotos',      icon: '📷' },
-  intimo:   { label: 'Intimo',   desc: 'Podras ver todo y escribirle',       icon: '💬' },
-}
+const partes = window.location.pathname.split('/').filter(Boolean)
+const codigo = partes[partes.length - 1] || ''
+const redirect = `${APP_URL}?join=${encodeURIComponent(codigo)}`
 
-const pathParts = window.location.pathname.split('/')
-const codigo = pathParts[pathParts.length - 1]
-let invitacionData = null
+// Implicit: la sesión se completa en app.joinbondapp.com, que no comparte almacenamiento con este dominio
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { flowType: 'implicit', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+})
 
-const { createClient } = supabase
-const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-
-async function init() {
-  if (!codigo || codigo === 'join' || codigo === '') {
-    mostrarError('Link invalido')
-    return
-  }
-
-  try {
-    const contactos = await fetchSupabase('contactos_especiales', {
-      'select': '*',
-      'codigo_invitacion': `eq.${codigo}`,
-      'activo': 'eq.true'
-    })
-
-    const contacto = Array.isArray(contactos) ? contactos[0] : null
-    if (!contacto) {
-      mostrarError('Este link de invitacion no es valido o ya expiro.')
-      return
-    }
-
-    const perfiles = await fetchSupabase('perfiles', {
-      'select': 'nombre',
-      'id': `eq.${contacto.propietaria_id}`
-    })
-    const perfilData = Array.isArray(perfiles) ? perfiles[0] : null
-    invitacionData = contacto
-    const nombreMama = perfilData?.nombre || 'alguien especial'
-
-    const { data: { session } } = await db.auth.getSession()
-    if (session?.user) {
-      await aceptarYRedirigir(session.user, session.access_token)
-    } else {
-      mostrarInvitacion(nombreMama, contacto.nivel)
-    }
-
-    db.auth.onAuthStateChange(async (_event, session) => {
-      if (session?.user) {
-        await aceptarYRedirigir(session.user, session.access_token)
-      }
-    })
-
-  } catch (e) {
-    console.error(e)
-    mostrarError('No se pudo cargar la invitacion. Intenta de nuevo.')
-  }
-}
-
-async function loginGoogle() {
-  await db.auth.signInWithOAuth({
-    provider: 'google',
-    options: { 
-      redirectTo: `https://app.joinbondapp.com?join=${codigoInvitacion}`,
-    }
-  })
-}
-
-async function loginEmail() {
-  const email = document.getElementById('email-input')?.value?.trim()
-  if (!email) return
-  const errorEl = document.getElementById('email-error')
-  errorEl.style.display = 'none'
-  const { error } = await db.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: `https://app.joinbondapp.com?join=${codigo}` }
-  })
-  if (error) {
-    errorEl.textContent = 'No se pudo enviar el email. Intenta de nuevo.'
-    errorEl.style.display = 'block'
-    return
-  }
-  document.getElementById('email-mostrado').textContent = email
-  document.getElementById('email-form').style.display = 'none'
-  document.getElementById('email-enviado').style.display = 'block'
-}
-
-async function aceptarYRedirigir(user, token) {
-  mostrarCargando('Aceptando invitacion...')
-  try {
-    const data = await rpcSupabase('aceptar_invitacion', { p_codigo: codigo }, token)
-    if (data?.error) { mostrarError(data.error); return }
-    localStorage.setItem('bond_invitado_codigo', codigo)
-    localStorage.setItem('bond_invitado_propietaria', data.propietaria_id)
-    localStorage.setItem('bond_invitado_nivel', data.nivel)
-    mostrarExito()
-    setTimeout(() => { window.location.href = 'https://app.joinbondapp.com' }, 2000)
-  } catch (e) {
-    console.error(e)
-    mostrarError('Ocurrio un error. Intenta de nuevo.')
-  }
-}
-
-function mostrarInvitacion(nombreMama, nivel) {
-  const info = nivelInfo[nivel] || nivelInfo.seguidor
-  const inicial = nombreMama[0]?.toUpperCase() || 'B'
-  document.getElementById('card').innerHTML = `
-    <div class="avatar">${inicial}</div>
-    <h1 class="invite-title"><em>${nombreMama}</em><br>te invito a su diario</h1>
-    <p class="invite-sub">Durante su embarazo, podras acompañarla y ver sus momentos especiales en Bond.</p>
-    <div class="nivel-badge">${info.icon} ${info.label} — ${info.desc}</div>
-    <button class="btn-google" onclick="loginGoogle()">
-      <svg width="18" height="18" viewBox="0 0 24 24">
-        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-      </svg>
-      Continuar con Google
-    </button>
-    <div class="divider"><div class="divider-line"></div><span class="divider-text">o</span><div class="divider-line"></div></div>
-    <div id="email-form">
-      <input class="input" type="email" id="email-input" placeholder="tu@email.com" />
-      <div id="email-error" style="display:none" class="error-msg"></div>
-      <button class="btn-primary" onclick="loginEmail()">Entrar con email</button>
-    </div>
-    <div id="email-enviado" style="display:none; text-align:center; padding:20px 0;">
-      <div style="font-size:40px; margin-bottom:14px;">📬</div>
-      <p style="font-size:15px; font-weight:600; margin-bottom:8px;">Revisa tu email</p>
-      <p style="font-size:13px; color:var(--text-hint); line-height:1.6;">Te mandamos un link a <strong id="email-mostrado"></strong>. Tocalo para aceptar la invitacion.</p>
-      <p style="font-size:11px; color:var(--text-hint); margin-top:12px;">No llego? Revisa spam.</p>
-    </div>
-    <p class="nota">Al entrar aceptas los <a href="https://joinbondapp.com/terminos.html" style="color:var(--sage);">terminos de uso</a> de Bond.</p>
-  `
-}
-
-function mostrarCargando(texto) {
-  document.getElementById('card').innerHTML = `
-    <div class="estado">
-      <span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>
-      <p style="margin-top:16px; color:var(--text-hint); font-size:14px;">${texto}</p>
-    </div>`
-}
-
-function mostrarExito() {
-  document.getElementById('card').innerHTML = `
-    <div class="estado">
-      <div class="estado-icon">🌿</div>
-      <h2 class="estado-titulo">Invitacion aceptada</h2>
-      <p class="estado-sub">Ya podes ver el diario del embarazo.<br>Te estamos llevando a Bond...</p>
-      <div style="height:3px; background:var(--sage-border); border-radius:2px; overflow:hidden; margin-top:20px;">
-        <div style="height:100%; background:var(--sage); border-radius:2px; animation:progreso 2s ease-in-out forwards;"></div>
-      </div>
-    </div>
-    <style>@keyframes progreso { 0%{width:0%} 100%{width:100%} }</style>`
+function vista(nombre) {
+  for (const v of ['v-cargando', 'v-invitacion', 'v-error']) $(v).hidden = v !== nombre
 }
 
 function mostrarError(msg) {
-  document.getElementById('card').innerHTML = `
-    <div class="estado">
-      <div class="estado-icon">🍂</div>
-      <h2 class="estado-titulo">Link no valido</h2>
-      <p class="estado-sub">${msg}</p>
-      <a href="https://joinbondapp.com" style="color:var(--sage); font-size:13px;">Ir a joinbondapp.com</a>
-    </div>`
+  set('error-titulo', T.errTitulo)
+  set('error-msg', msg)
+  vista('v-error')
 }
+
+function mostrarInvitacion(nombre, nivel) {
+  const info = T.niveles[nivel] || T.niveles.seguidor
+  set('inicial', (nombre[0] || 'B').toUpperCase())
+  set('nombre-mama', nombre)
+  set('t-titulo', T.titulo)
+  set('t-sub', T.sub)
+  set('nivel', `${info.icon} ${info.label} — ${info.desc}`)
+  set('t-google', T.google)
+  set('t-label', T.label)
+  set('btn-email', T.email)
+  set('t-enviado-titulo', T.enviadoTitulo)
+  set('t-enviado-1', T.enviado1)
+  set('t-enviado-2', T.enviado2)
+  set('t-spam', T.spam)
+  set('t-legal', T.legal)
+  set('t-terminos', T.terminos)
+  set('t-y', T.y)
+  set('t-privacidad', T.privacidad)
+  vista('v-invitacion')
+}
+
+async function init() {
+  if (!/^[A-Za-z0-9_-]{4,64}$/.test(codigo)) { mostrarError(T.errCodigo); return }
+  try {
+    const { data, error } = await db.rpc('get_invitacion', { p_codigo: codigo })
+    if (error) throw error
+    if (!data) { mostrarError(T.errCodigo); return }
+    mostrarInvitacion(String(data.nombre || '').trim() || T.alguien, data.nivel)
+  } catch (e) {
+    console.error(e)
+    mostrarError(T.errCarga)
+  }
+}
+
+$('btn-google').addEventListener('click', async () => {
+  $('btn-google').disabled = true
+  const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: redirect } })
+  if (error) { console.error(error); $('btn-google').disabled = false }
+})
+
+$('email-form').addEventListener('submit', async (ev) => {
+  ev.preventDefault()
+  const email = $('email-input').value.trim()
+  const errorEl = $('email-error')
+  errorEl.hidden = true
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errorEl.textContent = T.errEmail; errorEl.hidden = false; return }
+
+  const btn = $('btn-email')
+  btn.disabled = true
+  btn.textContent = T.enviando
+  const { error } = await db.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect } })
+  btn.disabled = false
+  btn.textContent = T.email
+
+  if (error) {
+    console.error(error)
+    errorEl.textContent = error.status === 429 ? T.errEspera : T.errEnvio
+    errorEl.hidden = false
+    return
+  }
+  set('email-mostrado', email)
+  $('email-form').hidden = true
+  $('email-enviado').hidden = false
+})
 
 init()
 </script>
